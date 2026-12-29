@@ -13,12 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip BioCutAI-Studio.zip if present
+      - name: Unzip any project ZIP
         run: |
-          if [ -f "BioCutAI-Studio.zip" ]; then
-            echo "Unzipping BioCutAI-Studio.zip..."
-            unzip -o BioCutAI-Studio.zip
-          fi
+          for f in *.zip; do
+            if [ -f "$f" ]; then
+              echo "Unzipping $f..."
+              unzip -o "$f"
+            fi
+          done
           ls -la
 
       - name: Set up JDK 17
